@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — WebSentinel IDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <span class="brand-shield" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3fb27f" stroke-width="2"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg>
+        </span>
+        <span class="brand-name">Web<span>Sentinel</span></span>
+      </div>
+      <div class="brand-sub">Intrusion Detection</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">Monitoring</div>
+      <a href="#" data-view="overview" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
+      <a href="#" data-view="live"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>Live Monitoring</a>
+      <a href="#" data-view="events"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="3" x2="21" y2="21"/><path d="M21 3H3v18"/></svg>Security Events</a>
+    </nav>
+    <nav class="nav">
+      <div class="nav-label">Configuration</div>
+      <a href="#" data-view="rules"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Detection Rules</a>
+      <a href="#" data-view="ips"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>IP Lists</a>
+      <a href="#" data-view="settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="kv" style="font-size: 11.5px;">
+        <span>Status</span>
+        <span class="v"><span class="live-pill off" id="ws-status"><span class="pulse"></span>Disconnected</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn btn btn-sm" id="menu-btn" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <h1 id="page-title">Overview</h1>
+      <div class="spacer"></div>
+      <div class="live-pill off" id="live-pill"><span class="pulse"></span>Offline</div>
+      <div class="user-info" id="user-info"></div>
+      <!-- <button class="btn btn-sm" id="logout-btn">Sign out</button> -->
+    </header>
+
+    <div class="content">
+      <!-- Overview -->
+      <section class="view active" id="view-overview">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="label">Total Requests</div><div class="value" id="stat-total">0</div><div class="hint" id="stat-total-hint">Since startup</div></div>
+          <div class="stat-card"><div class="label">Flagged</div><div class="value" id="stat-flagged">0</div><div class="hint" id="stat-flagged-hint">Marked suspicious</div></div>
+          <div class="stat-card"><div class="label">Incidents</div><div class="value" id="stat-incidents">0</div><div class="hint" id="stat-incidents-hint">Recorded events</div></div>
+          <div class="stat-card alert"><div class="label">Critical</div><div class="value" id="stat-critical">0</div><div class="hint" id="stat-critical-hint">Score ≥ 70</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h2>Activity (last 24h)</h2><span class="sub">Total vs flagged requests per hour</span></div>
+            <div class="panel-body"><canvas class="chart" id="activity-chart" aria-label="Request activity chart"></canvas></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Attack Categories</h2><span class="sub">Security event distribution</span></div>
+            <div class="panel-body" id="category-bars"><div class="empty">No events recorded yet</div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Recent Security Activity</h2><span class="sub">Last 10 events</span></div>
+          <div class="panel-body" id="recent-events"><div class="empty">No events recorded yet</div></div>
+        </div>
+      </section>
+
+      <!-- Live Monitoring -->
+      <section class="view" id="view-live">
+        <div class="panel">
+          <div class="panel-head"><h2>Live Feed</h2><span class="sub">Real-time detections as they occur</span></div>
+          <div class="panel-body feed" id="live-feed"><div class="empty">Waiting for events…</div></div>
+        </div>
+      </section>
+
+      <!-- Security Events -->
+      <section class="view" id="view-events">
+        <div class="panel">
+          <div class="panel-head"><h2>Security Events</h2><span class="sub">Searchable and filterable</span></div>
+          <div class="panel-body">
+            <div class="toolbar">
+              <div class="field" style="min-width:160px;"><label class="field-label">Category</label><select id="flt-category"><option value="">All</option></select></div>
+              <div class="field" style="min-width:140px;"><label class="field-label">Severity</label><select id="flt-severity"><option value="">All</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></div>
+              <div class="field" style="min-width:160px;"><label class="field-label">Source IP</label><input type="text" id="flt-ip" placeholder="e.g. 192.0.2.1"></div>
+              <div class="field" style="min-width:140px;"><label class="field-label">Status</label><select id="flt-status"><option value="">All</option><option value="open">Open</option><option value="reviewing">Reviewing</option><option value="resolved">Resolved</option><option value="ignored">Ignored</option></select></div>
+              <div class="field" style="min-width:140px;"><label class="field-label">Date</label><input type="date" id="flt-date"></div>
+              <button class="btn" id="flt-reset">Reset</button>
+              <button class="btn btn-primary" id="flt-apply">Apply</button>
+            </div>
+            <table class="responsive" id="events-table">
+              <thead><tr><th>UID</th><th>Time</th><th>Category</th><th>Severity</th><th>Source IP</th><th>Method</th><th>Endpoint</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <div style="display:flex; justify-content:center; gap:8px; margin-top:12px;">
+              <button class="btn btn-sm" id="flt-prev" disabled>Previous</button>
+              <span id="flt-page-info" style="align-self:center; color:var(--text-dim); font-size:13px;">Page 1</span>
+              <button class="btn btn-sm" id="flt-next" disabled>Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detection Rules -->
+      <section class="view" id="view-rules">
+        <div class="panel">
+          <div class="panel-head"><h2>Detection Rules</h2><span class="sub">Enable, disable, and tune rule parameters</span></div>
+          <div class="panel-body" id="rules-table"><div class="empty">Loading…</div></div>
+        </div>
+      </section>
+
+      <!-- IP Lists -->
+      <section class="view" id="view-ips">
+        <div class="panel">
+          <div class="panel-head"><h2>IP Allow / Deny Lists</h2><span class="sub">Administrative reference lists — not automatically enforced in this release</span></div>
+          <div class="panel-body">
+            <div class="toolbar">
+              <input type="text" id="ip-new-ip" placeholder="IP address" style="width:160px;">
+              <select id="ip-new-type" style="width:100px;"><option value="allow">Allow</option><option value="deny">Deny</option></select>
+              <input type="text" id="ip-new-note" placeholder="Note (optional)" style="width:220px;">
+              <button class="btn btn-primary" id="ip-add">Add</button>
+            </div>
+            <table class="responsive" id="ip-table">
+              <thead><tr><th>IP</th><th>Type</th><th>Note</th><th>Added by</th><th>Time</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="view" id="view-settings">
+        <div class="panel">
+          <div class="panel-head"><h2>System Settings</h2></div>
+          <div class="panel-body" id="settings-body"><div class="empty">Loading…</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Audit Log</h2><span class="sub">Recent administrative actions</span></div>
+          <div class="panel-body" id="audit-body"><div class="empty">Loading…</div></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">Copyright &copy; 2026 Muhammad Parvez Ahmed. All Rights Reserved.</footer>
+  </main>
+</div>
+
+<!-- Event Detail Drawer -->
+<div class="overlay" id="event-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div style="flex:1;">
+        <h3 id="drawer-title" style="font-size:14px;">Event Details</h3>
+        <div class="feed-meta" id="drawer-meta"></div>
+      </div>
+      <button class="btn btn-sm" id="drawer-close" aria-label="Close">Close</button>
+    </div>
+    <div class="drawer-body">
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div>
+          <div class="kv"><span class="k">Event UID</span><span class="v mono" id="d-evt-uid">-</span></div>
+          <div class="kv"><span class="k">Category</span><span class="v" id="d-cat">-</span></div>
+          <div class="kv"><span class="k">Rule</span><span class="v mono" id="d-rule">-</span></div>
+          <div class="kv"><span class="k">Status</span><span class="v" id="d-status"><select id="d-status-select" style="width:140px;"></select></span></div>
+        </div>
+        <div>
+          <div class="kv"><span class="k">Source IP</span><span class="v mono" id="d-ip">-</span></div>
+          <div class="kv"><span class="k">Method</span><span class="v mono" id="d-method">-</span></div>
+          <div class="kv"><span class="k">Endpoint</span><span class="v" id="d-endpoint">-</span></div>
+          <div class="kv"><span class="k">Time</span><span class="v mono" id="d-time">-</span></div>
+        </div>
+      </div>
+      <div class="kv"><span class="k">Threat Score</span><span class="v"><span class="score-bar" id="d-score-bar"><i style="width:0%"></i></span> <strong id="d-score">0</strong> <span class="badge" id="d-sev-badge">Low</span></span></div>
+      <div style="margin-top:14px; font-size:12px; color:var(--text-dim);">Evidence</div>
+      <div id="d-evidence"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "websentinel-ids",
+  "version": "1.0.0",
+  "description": "WebSentinel IDS — Web Application Intrusion Detection System",
+  "author": "Muhammad Parvez Ahmed",
+  "license": "MIT",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --experimental-sqlite server/index.js",
+    "dev": "node --watch --experimental-sqlite server/index.js",
+    "init-db": "node --experimental-sqlite scripts/init-db.js",
+    "create-admin": "node --experimental-sqlite scripts/create-admin.js",
+    "test": "node tests/detection.test.js && node --experimental-sqlite tests/security.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — WebSentinel IDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">
+      <span class="brand-shield" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3fb27f" stroke-width="2"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg>
+      </span>
+    </div>
+    <h1>WebSentinel <span style="color:var(--accent)">IDS</span></h1>
+    <p class="sub">Web Application Intrusion Detection</p>
+
+    <div class="login-error" id="login-error" role="alert"></div>
+
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label class="field-label" for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus autocomplete="username">
+      </div>
+      <div class="field">
+        <label class="field-label" for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary" id="login-btn">Sign in</button>
+    </form>
+
+    <p class="login-foot">Authorized administrators only. Access is logged.</p>
+  </div>
+</div>
+<footer class="footer">Copyright &copy; 2026 Muhammad Parvez Ahmed. All Rights Reserved.</footer>
+<script src="/js/login.js"></script>
+</body>
+</html>
