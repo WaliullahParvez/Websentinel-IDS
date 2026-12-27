@@ -596,6 +596,8 @@
 
   /* ---------- init ---------- */
   function init () {
+      // Hide admin controls for public read-only demo
+  document.head.insertAdjacentHTML('beforeend', '<style>.btn-danger, [data-edit] { display: none !important; }</style>');
     // view switching
     $$('.nav a').forEach(function(a){
       a.addEventListener('click', function(ev){
